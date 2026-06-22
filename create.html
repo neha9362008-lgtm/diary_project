@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4);
+    overflow:hidden;
+}
+
+/* 🌊 WAVY BACKGROUND */
+.wave{
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:rgba(255,255,255,0.12);
+    border-radius:45%;
+    animation:drift 12s linear infinite;
+}
+
+.wave:nth-child(2){
+    background:rgba(255,255,255,0.08);
+    animation-duration:18s;
+}
+
+.wave:nth-child(3){
+    background:rgba(255,255,255,0.05);
+    animation-duration:25s;
+}
+
+@keyframes drift{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* 📦 CONTAINER */
+.container{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:750px;
+    padding:35px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:silver;
+    letter-spacing:2px;
+}
+
+/* ROW (DATE + TIME) */
+.row{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.box{
+    width:100%;
+}
+
+/* LABEL */
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+/* INPUTS */
+input, textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.95);
+    font-size:15px;
+}
+
+/* TEXTAREA */
+textarea{
+    height:200px;
+    resize:none;
+}
+
+/* SAVE BUTTON */
+.save-btn{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+    color:white;
+    background:linear-gradient(135deg,#ff4d6d,#7c3aed,#06b6d4);
+    transition:0.3s;
+}
+
+.save-btn:hover{
+    transform:scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌊 WAVES -->
+<div class="wave"></div>
+<div class="wave"></div>
+<div class="wave"></div>
+
+<!-- 📦 FORM -->
+<div class="container">
+
+    <h1>📝 CREATE HISTORY</h1>
+
+    <!-- DATE + TIME (SAME LINE) -->
+    <div class="row">
+
+        <div class="box">
+            <label>Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div class="box">
+            <label>Time</label>
+            <input type="time" id="time">
+        </div>
+
+    </div>
+
+    <!-- FEELING -->
+    <div class="box">
+        <label>Feeling</label>
+        <input type="text" id="feeling" placeholder="Happy, Sad, Excited...">
+    </div>
+
+    <br>
+
+    <!-- CONTENT -->
+    <div class="box">
+        <label>Content</label>
+        <textarea id="content" placeholder="Write your history..."></textarea>
+    </div>
+
+    <!-- SAVE -->
+    <button class="save-btn" onclick="saveHistory()">
+        💾 SAVE HISTORY
+    </button>
+
+</div>
+
+<script>
+function saveHistory(){
+
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let feeling = document.getElementById("feeling").value;
+    let content = document.getElementById("content").value;
+
+    let currentUser = localStorage.getItem("currentUser");
+
+    
+
+    let notes = JSON.parse(
+        localStorage.getItem("notes_" + currentUser)
+    ) || [];
+
+    let editIndex =
+localStorage.getItem("editIndex");
+
+if(editIndex !== null){
+
+    notes[editIndex] = {
+        date,
+        time,
+        feeling,
+        content
+    };
+
+    localStorage.removeItem("editIndex");
+
+}else{
+
+    notes.push({
+        date,
+        time,
+        feeling,
+        content
+    });
+}
+
+    localStorage.setItem(
+        "notes_" + currentUser,
+        JSON.stringify(notes)
+    );
+
+    alert("Saved!");
+    window.location.href = "dashboard.html";
+}
+let editIndex =
+localStorage.getItem("editIndex");
+
+if(editIndex !== null){
+
+    let currentUser =
+    localStorage.getItem("currentUser");
+
+    let notes = JSON.parse(
+        localStorage.getItem(
+            "notes_" + currentUser
+        )
+    ) || [];
+
+    let note = notes[editIndex];
+
+    document.getElementById("date").value =
+    note.date;
+
+    document.getElementById("time").value =
+    note.time;
+
+    document.getElementById("feeling").value =
+    note.feeling;
+
+    document.getElementById("content").value =
+    note.content;
+}
+</script>
+
+</body>
+</html>

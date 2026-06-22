@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4);
+}
+
+/* WAVES */
+.wave{
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:rgba(255,255,255,0.12);
+    border-radius:45%;
+    animation:drift 12s linear infinite;
+}
+
+.wave:nth-child(2){
+    background:rgba(255,255,255,0.08);
+    animation-duration:18s;
+}
+
+.wave:nth-child(3){
+    background:rgba(255,255,255,0.05);
+    animation-duration:25s;
+}
+
+@keyframes drift{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* DASHBOARD CARD */
+.container{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:1000px;
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    margin-bottom:35px;
+    opacity:0.9;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px;
+    height:240px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    transition:0.3s;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 15px 35px rgba(255,255,255,0.2);
+}
+
+.icon{
+    font-size:65px;
+    margin-bottom:15px;
+    color:#fff;
+    filter:drop-shadow(0 0 15px rgba(255,255,255,0.3));
+}
+.dashboard-icon{
+    color:#c0c0c0; /* Silver */
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.8),
+        0 0 20px rgba(192,192,192,0.8),
+        0 0 30px rgba(192,192,192,0.6);
+}
+
+/* Create History */
+.create-icon{
+    color:#ffb703;
+}
+
+/* Previous History */
+.history-icon{
+    color:#06d6a0;
+}
+
+/* Deleted History */
+.delete-icon{
+    color:#ef476f;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:13px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WAVES -->
+<div class="wave"></div>
+<div class="wave"></div>
+<div class="wave"></div>
+
+<!-- DASHBOARD -->
+<div class="container">
+
+    <h1><i class="fa-solid fa-book-open-reader dashboard-icon "style="color:#ffd60a;"></i> DASHBOARD</h1>
+    <p class="subtitle">Manage your Secret History</p>
+
+    <div class="cards" id="cardsContainer">
+        <div class="card" onclick="location.href='create.html'">
+            <div class="icon create-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <h3>Create History</h3>
+            <p>Create a new note</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Check logged-in user
+let user = localStorage.getItem("currentUser");
+
+if(!user){
+    window.location.href = "login.html";
+}
+
+// Load notes
+let currentUser =
+localStorage.getItem("currentUser");
+
+let notes =
+JSON.parse(
+localStorage.getItem("notes_" + currentUser)
+) || [];
+
+let deletedNotes =
+JSON.parse(
+localStorage.getItem(
+"deletedNotes_" + currentUser
+)
+) || [];
+
+let cards = document.getElementById("cardsContainer");
+
+/* Show Previous History */
+if(notes.length > 0){
+
+    cards.innerHTML += `
+    <div class="card" onclick="location.href='previous.html'">
+        <div class="icon history-icon">   <i class="fa-solid fa-book-bookmark"></i></div>
+        <h3>Previous History</h3>
+        <p>View saved notes</p>
+    </div>`;
+}
+
+/* Show Deleted History */
+if(deletedNotes.length > 0){
+
+    cards.innerHTML += `
+    <div class="card" onclick="location.href='delete.html'">
+        <div class="icon delete-icon"><i class="fa-solid fa-trash-can-arrow-up"></i></div>
+        <h3>Deleted History</h3>
+        <p>Recover deleted notes</p>
+    </div>`;
+}
+
+</script>
+
+</body>
+</html>

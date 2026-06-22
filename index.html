@@ -1,0 +1,21 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Secret World</title> 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"> 
+<style>
+ *{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+ body{ height:100vh; overflow:hidden; display:flex; justify-content:center; align-items:center; background: linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4); } 
+/* WAVY BACKGROUND */ .wave{ position:absolute; width:200%; height:200%; top:-50%; left:-50%; background: rgba(255,255,255,0.12); border-radius:45%; animation: drift 12s infinite linear; } .wave:nth-child(2){ background: rgba(255,255,255,0.08); animation-duration:18s; border-radius:40%; } .wave:nth-child(3){ background: rgba(255,255,255,0.05); animation-duration:25s; border-radius:50%; } @keyframes drift{ from { transform: rotate(0deg); } to { transform: rotate(360deg); } } /* CENTER CARD */ .container{ position:relative; text-align:center; color:white; z-index:10; backdrop-filter: blur(8px); background: rgba(255,255,255,0.08); padding:40px 35px; border-radius:25px; box-shadow:0 20px 60px rgba(0,0,0,0.3); } /* LOGO */ .logo{ width:130px; height:130px; margin:auto; border-radius:30px; background:white; display:flex; justify-content:center; align-items:center; box-shadow:0 15px 40px rgba(0,0,0,0.25); margin-bottom:20px; animation: float 3s ease-in-out infinite; } .logo span{ font-size:65px; } @keyframes float{ 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-12px); } } /* TEXT */ h1{ font-size:2.5rem; font-weight:700; margin-bottom:10px; } p{ font-size:1.1rem; opacity:0.9; margin-bottom:20px; } /* SECRET BOX */ .secret-box{ background:white; color:#333; padding:15px 25px; border-radius:50px; font-size:16px; font-weight:500; box-shadow:0 10px 30px rgba(0,0,0,0.2); animation: glow 2.5s infinite alternate; } @keyframes glow{ from { box-shadow:0 0 10px rgba(255,255,255,0.2); } to { box-shadow:0 0 25px rgba(255,255,255,0.6); } } /* FOOTER */ .footer{ margin-top:20px; font-size:13px; opacity:0.8; } </style> </head> <body>
+ <!-- WAVES --> 
+<div class="wave">
+</div> 
+<div class="wave">
+</div>
+ <div class="wave">
+</div> 
+<!-- CONTENT --> <div class="container"> <div class="logo"> <span>📖</span> </div> <h1>Welcome to the World of Secret</h1> <p>Where hidden meanings come alive</p> <div class="secret-box"> <a href="login.html" style="text-decoration:none;color:#333;">
+        Journey begins here...
+    </a></div> <div class="footer"> Not everything is meant to be obvious. </div> </div> </body> </html>
